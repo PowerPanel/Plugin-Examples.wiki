@@ -80,31 +80,87 @@ In same cases you need extra information to have your plugin working correctly, 
 }
 ```
 
+## Sure, now give me some more details!
 
+You have create the plugin, and if you have followed the documentation you have created a constructor in your plugin.
 
+Let's say you have create the below constructor:
 
+```
+	public function __construct($settings) {
+		$this->setCredentials(
+			$settings['address'],
+			$settings['login'],
+			isset($settings['password']) ? $settings['password'] : null,
+			isset($settings['hash']) ? $settings['hash'] : null
+		);
+	}
+```
 
+So you constructor needs to have four settings needed to get the work done:
+- address
+- login
+- password
+- hash
 
+(again, you can give then any name you want and as many your plugin need (less is more))
 
+So your settings (**object 2**) will look like this:
 
+```
+{
+  "address": {
+    "label": {
+      "nl": "API Adres",
+      "en": "API Address"
+    },
+    "type": "text",
+    "tooltip": {
+      "nl": "Vul de servernaam van de API server in",
+      "en": "Enter the hostname of the API server"
+    },
+    "value": "https://api.openprovider.eu"
+  },
+  "login": {
+    "label": {
+      "nl": "API gebruikersnaam",
+      "en": "API username"
+    },
+    "type": "text",
+    "tooltip": {
+      "nl": "Vul de gebruikersnaam van de API gebruiker in",
+      "en": "Enter the username for the API user"
+    },
+    "value": ""
+  },
+  "password": {
+    "label": {
+      "nl": "Wachtwoord",
+      "en": "Password"
+    },
+    "type": "password",
+    "tooltip": {
+      "nl": "Vul jouw wachtwoord in om toegang te krijgen tot de OpenProvider API.",
+      "en": "Enter your password get access to the OpenProvider API."
+    }
+  },
+  "hash": {
+    "label": {
+      "nl": "API versleuteld wachtwoord",
+      "en": "API access key"
+    },
+    "type": "password",
+    "tooltip": {
+      "nl": "Vul jouw API versleuteld wachtwoord in om toegang te krijgen tot de OpenProvider API. Deze kan teruggevonden worden in jouw OpenProvider account. Ga naar Account -> Contactgegevens <username>.",
+      "en": "Enter the API key to get access to the OpenProvider API. You can find this in your OpenProvider Account. Go to Account -> Contact <username>."
+    }
+  }
+}
+```
 
+You see the object keys matches between the settings fields in your constructor and in the json object?
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+Example Plugin description **Json Object 1**:
 ```
 {
   "description": {
@@ -120,4 +176,51 @@ In same cases you need extra information to have your plugin working correctly, 
     "en": "Openprovider Domains"
   }
 }
+```
+
+Example Plugin settings ** Json Object 2**:
+This example has a switch and a option select box (option select box supports on this moment only english text items)
+```
+{
+  "ssl_enable": {
+    "label": {
+      "nl": "SSL inschakelen",
+      "en": "Enable SSL"
+    },
+    "type": "switch",
+    "tooltip": {
+      "nl": "Wil je SSL activeren schakel deze optie dan in",
+      "en": "Do you want to use SSL, enable this option"
+    }
+  },
+  "ssl_version": {
+    "type": "select",
+    "label": {
+      "nl": "Kies de SSL versie",
+      "en": "Choose the SSL version"
+    },
+    "tooltip": {
+      "nl": "Kies de SSL versie welke door de API wordt ondersteund",
+      "en": "Choose the SSL version supported by the API"
+    },
+    "options": [
+      {
+        "id": "1",
+        "option": "SSL 3.0"
+      },
+      {
+        "id": "2",
+        "option": "TLS 1.0"
+      },
+      {
+        "id": "3",
+        "option": "TLS 1.1"
+      },
+      {
+        "id": "4",
+        "option": "TLS 1.2"
+      }
+    ]
+  }
+
 ```
