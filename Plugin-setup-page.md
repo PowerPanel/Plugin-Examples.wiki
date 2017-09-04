@@ -87,14 +87,14 @@ You have create the plugin, and if you have followed the documentation you have 
 Let's say you have create the below constructor:
 
 ```
-	public function __construct($settings) {
-		$this->setCredentials(
-			$settings['address'],
-			$settings['login'],
-			isset($settings['password']) ? $settings['password'] : null,
-			isset($settings['hash']) ? $settings['hash'] : null
-		);
-	}
+public function __construct($settings) {
+	$this->setCredentials(
+		$settings['address'],
+		$settings['login'],
+		isset($settings['password']) ? $settings['password'] : null,
+		isset($settings['hash']) ? $settings['hash'] : null
+	);
+}
 ```
 
 So you constructor needs to have four settings needed to get the work done:
@@ -178,7 +178,7 @@ Example Plugin description **Json Object 1**:
 }
 ```
 
-Example Plugin settings ** Json Object 2**:
+Example Plugin settings **Json Object 2**:
 This example has a switch and a option select box (option select box supports on this moment only english text items)
 ```
 {
