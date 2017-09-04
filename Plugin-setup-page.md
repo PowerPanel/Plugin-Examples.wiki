@@ -65,8 +65,8 @@ Short awnser: Create 3 json objects bundel on you plugin and your good to go:
 
 **Object 3: Plugin extra settings:**
 In same cases you need extra information to have your plugin working correctly, in this case you can discus the options with our developers. Below there is an example on how to use:
-- add a 'function' array, this functions will executed on plugin setup. So if needed the plugin can start after enabling the plugin.
-- add server_support object. this need always to have a testConnection function. To make sure customer has enter the correct details in the plugin setup
+- add a 'function' array, this functions will executed on plugin setup. So if needed the plugin can start this functions after enabling the plugin. use this for retrieve information of license settings.
+- add an object called 'server_support'. This one is mandatory and need to have at least this function: 'testConnection'. To make sure customer has enter the correct details in the plugin setup.
 ```
 {
   "function": ["getTLDPrices", "retrieveDomains"],
