@@ -15,3 +15,4 @@ For the below modules you can not jet create Plugins. This will be a matter of t
 - Email delivery
 - Newsletter signup
 - DNS
+- Support ticketing
