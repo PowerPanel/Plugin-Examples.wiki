@@ -1,28 +1,28 @@
 ## Setting up your plugin made easy for our customers
 
-To create a new plugin it's always a lot of work. So you are building your plugin to comfort the PowerPanel customer the don't have to develop their self. You also need to make sure your plugin is easy to setup. A lot of users don't understand terms like json, php, xml, rest and so on. So we need to take care not bothering the users with complex settings and a complex plugin setup. Therefor we have created a universal plugin setup system. All plugins interact with different modules in PowerPanel, but the plugin setup is for all plugins the same. You are free to use as many setup parameters you need, but always keep in mind "keep it simple".
+To create a new plugin is always a lot of work, so you are building your plugin to comfort the PowerPanel customers that don't have to develop it themselves. You also need to make sure your plugin is easy to setup. A lot of users don't understand terms like json, php, xml, rest and so on. So we need to take care not bothering the users with complex settings and a complex plugin setup. Therefore we created a universal plugin setup system. All plugins interact with different modules in PowerPanel, but the plugin setup is the same for all plugins. You are free to use as many setup parameters you need, but always keep in mind to "keep it simple".
 
-Each setup parameter your plugin need, you have to give it a label and a small description. You can use the following input types:
+Each setup parameter your plugin needs, you will have to give it a label and a small description. You can use the following input types:
 - text (gives a input text box)
-- password (gives a password input box, use this alway's for passwords or hashes)
+- password (gives a password input box, always use this for passwords or hashes)
 - switch (gives a nice switch, use this for true of false values)
-- select (gives a select box, you can supply options also, check somewhere this document for details)
+- select (gives a select box, you can supply options also, check this document for details)
 
-The plugin setup supports also multi language. english (en) is the default. If en is not defined your plugin will be rejected, so make sure you have always English included. All other language you are free to add.
+The plugin setup also supports multi language. English (en) is the default. If 'en' is not defined your plugin will be rejected, so make sure you have always English included. All other languages are free to add.
 
-The plugin setup support one images, this can be used for a logo or other related images.
+The plugin setup supports one image, this can be used for a logo or other related image.
 
-If all the information is added to the plugin setup parameters it will look like the below images.
+If all the information is added to the plugin setup parameters, it will look like the images below:
 
 ![](https://github.com/PowerPanel/Plugin-Examples/blob/master/documentation/images/plugin_preview.png)
 
-This image is shown in the PowerPanel marketplace and on our website.
+The image above shows how it looks in the PowerPanel marketplace and on our website.
 
 ![](https://github.com/PowerPanel/Plugin-Examples/blob/master/documentation/images/plugin_setup_example.png)
-This image is the actually setup page the user has to enter the information to use this plugin.
+This image shows the setup page for the user that has to enter the information to use this plugin.
 
 ## Okay, how do I create this setup page for my Plugin?
-Short awnser: Create 3 json objects bundel on you plugin and your good to go:
+Short awnser: Create 3 json objects bundles of your plugin and you're good to go:
 
 **Object 1: Plugin description:**
 ```
@@ -64,8 +64,8 @@ Short awnser: Create 3 json objects bundel on you plugin and your good to go:
 ```
 
 **Object 3: Plugin extra settings:**
-In same cases you need extra information to have your plugin working correctly, in this case you can discus the options with our developers. Below there is an example on how to use:
-- add a 'function' array, this functions will executed on plugin setup. So if needed the plugin can start this functions after enabling the plugin. use this for retrieve information of license settings.
+In same cases you need extra information to have your plugin working correctly, in this case you can discuss the options with our developers. Below there is an example on how to use:
+- add a 'function' array, this functions will executed on plugin setup. So (if needed) the plugin can start the/these function(s) after enabling the plugin. Use this for retrieving information or license settings.
 - add an object called 'server_support'. This one is mandatory and need to have at least this function: 'testConnection'. To make sure customer has enter the correct details in the plugin setup.
 ```
 {
@@ -82,28 +82,26 @@ In same cases you need extra information to have your plugin working correctly, 
 
 ## Sure, now give me some more details!
 
-You have create the plugin, and if you have followed the documentation you have created a constructor in your plugin.
+You created the plugin and if you have followed the documentation you have created a constructor in your plugin.
 
-Let's say you have create the below constructor:
+Let's say you created the below constructor:
 
 ```
 public function __construct($settings) {
 	$this->setCredentials(
 		$settings['address'],
 		$settings['login'],
-		isset($settings['password']) ? $settings['password'] : null,
-		isset($settings['hash']) ? $settings['hash'] : null
+		$settings['hash']
 	);
 }
 ```
 
-So you constructor needs to have four settings needed to get the work done:
+So your constructor needs to have four settings needed to get the work done:
 - address
 - login
-- password
 - hash
 
-(again, you can give then any name you want and as many your plugin need (less is more))
+(again, you can give them any name you want and as many your plugin need (less is more))
 
 So your settings (**object 2**) will look like this:
 
@@ -132,17 +130,6 @@ So your settings (**object 2**) will look like this:
       "en": "Enter the username for the API user"
     },
     "value": ""
-  },
-  "password": {
-    "label": {
-      "nl": "Wachtwoord",
-      "en": "Password"
-    },
-    "type": "password",
-    "tooltip": {
-      "nl": "Vul jouw wachtwoord in om toegang te krijgen tot de OpenProvider API.",
-      "en": "Enter your password get access to the OpenProvider API."
-    }
   },
   "hash": {
     "label": {
